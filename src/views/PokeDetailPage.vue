@@ -2,7 +2,13 @@
 import { reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
-const pokemon = ref({})
+type PokemonDetail = {
+  abilities: Array<{
+    ability: { name: string }
+  }>
+}
+
+const pokemon = ref<PokemonDetail | null>(null)
 const route = useRoute()
 
 const fetchPokemon = async () => {
@@ -23,6 +29,6 @@ pokemon.value = await fetchPokemon()
   <h3>Habilidades</h3>
 
   <ul>
-    <li v-for="(value, index) in pokemon.abilities" :key="index">{{ value.ability.name }}</li>
+    <li v-for="(value, index) in pokemon?.abilities" :key="index">{{ value.ability.name }}</li>
   </ul>
 </template>

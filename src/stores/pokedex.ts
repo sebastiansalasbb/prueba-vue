@@ -1,8 +1,13 @@
 import { defineStore } from 'pinia'
 
+export type PokemonListItem = {
+  name: string
+  url: string
+}
+
 export const usePokedexStore = defineStore('pokedex', {
   state: () => ({
-    list: [],
+    list: [] as PokemonListItem[],
   }),
   actions: {
     async fetchPokemon() {
